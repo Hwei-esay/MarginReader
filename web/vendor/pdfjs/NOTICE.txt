@@ -1,0 +1,15 @@
+PDF.js 5.6.205 (pdfjs-dist, legacy browser build)
+https://github.com/mozilla/pdf.js
+Copyright Mozilla Foundation and contributors. Distributed under Apache License 2.0; see LICENSE.
+The bundled Adobe character map data and its license are in cmaps/.
+
+Margin 1.2.1 modifies pdf.worker.min.mjs to return optional glyphEdges with
+getTextContent(). The browser module is unchanged. When updating PDF.js,
+retain the two readable functions below the worker's license and these hooks
+in PartialEvaluator.getTextContent:
+  ensureTextContentItem: initialize item.marginEdges = [] with the new run.
+  buildTextContentItem: use marginAddGlyph(item, unicode, advance) instead of
+    item.str.push(unicode) after advancing the pen and inserting spaces.
+  runBidiTransform: include glyphEdges: marginTextEdges(item, bidiResult).
+The pairs are inline start/end distances in page units per UTF-16 position.
+Run tests/highlight-alignment.cjs on upgrades.

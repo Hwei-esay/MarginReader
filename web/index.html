@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' atlas: 'wasm-unsafe-eval'; worker-src 'self' atlas: blob:; connect-src 'self' atlas: blob:; style-src 'self' 'unsafe-inline' atlas:; img-src 'self' atlas: blob: data:; font-src 'self' atlas: blob: data:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页边 · Margin</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="workspace">
+ <section class="pane" id="shelf"></section>
+ <div class="grip" data-grip="left"></div>
+ <section class="pane" id="paper">
+   <header id="tabs"></header>
+   <div id="home"></div>
+   <div id="pdf" hidden></div>
+   <footer id="status"></footer>
+ </section>
+ <div class="grip" data-grip="right"></div>
+ <section class="pane" id="side">
+  <header id="sideTabs"></header>
+  <div id="assistant"></div>
+  <div id="detail" hidden></div>
+ </section>
+</main>
+<dialog id="popup"></dialog>
+<div id="menu" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="busy" hidden></div>
+</body></html>

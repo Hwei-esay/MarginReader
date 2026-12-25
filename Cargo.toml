@@ -1,0 +1,17 @@
+[package]
+name = "margin-reader"
+version = "1.2.2"
+edition = "2024"
+publish = false
+
+[dependencies]
+gpui = { version = "=0.2.2", default-features = false, features = ["runtime_shaders", "font-kit"] }
+raw-window-handle = "0.6"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+opt-level = 1
+strip = "debuginfo"

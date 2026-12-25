@@ -1,0 +1,9 @@
+/target/
+/dist/
+.DS_Store
+/tests/reader-preview.png
+
+
+/windows/node_modules/
+
+/node_modules/

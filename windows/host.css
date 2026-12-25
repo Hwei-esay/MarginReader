@@ -1,0 +1,27 @@
+:root,.assistant,.reader {font-family:"Segoe UI Variable","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+#titlebar {
+  -webkit-app-region:drag; display:flex; align-items:center; gap:6px; height:43px;
+  padding:0 154px 0 11px; border-bottom:1px solid #e5e5e6; background:#fafafa; color:#464649;
+}
+#titlebar button {-webkit-app-region:no-drag}
+#titlebar .brand,#titlebar .end,#titlebar .search{display:flex;align-items:center;gap:7px}
+#titlebar .brand {padding:1px 5px 1px 0; font-size:14px;font-weight:600}
+#titlebar .brand img{height:28px;width:28px}
+#titlebar .end{margin-left:auto}
+#titlebar .action {padding:5px 8px;color:#515155}
+#titlebar .search {
+  position:absolute;left:47%;transform:translateX(-50%); width:min(302px,29vw); height:28px;
+  background:#eeeef0; border:1px solid #dfdfe0; color:#69696c; font-size:12px; padding:0 6px 0 9px;
+}
+#titlebar .search:hover{background:#e7e7e9}
+#titlebar kbd{font:11px "Segoe UI",sans-serif;margin-left:auto;background:#fff;padding:1px 5px;border-radius:4px}
+#workspace{height:calc(100vh - 43px)}
+:root{scrollbar-width:thin;scrollbar-color:#9b9b9f75 transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:#79797e61;border-radius:6px;border:1px solid transparent;background-clip:padding-box}
+@media(max-width:1120px){
+ #titlebar .search{left:41%;width:28vw}
+ #titlebar .end{gap:2px}
+ #titlebar .action{padding-inline:5px}
+}
+@media(max-width:960px){#titlebar kbd{display:none}#titlebar .search{width:24vw}}

@@ -1,0 +1,153 @@
+.assistant {
+  --as-accent:var(--accent,#4d719c);
+  --as-soft:color-mix(in srgb,var(--as-accent) 8%,var(--panel,#fff));
+  --as-hover:color-mix(in srgb,var(--fg,#303131) 5%,transparent);
+  --as-muted:var(--muted,#737575);
+  --as-line:var(--line,#dedfdb);
+  color:var(--fg,#303131);
+  background:var(--panel,#fff);
+  font:13px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  min-height:0; min-width:0; overflow:hidden;
+  display:flex; flex-direction:column; user-select:none; -webkit-user-select:none;
+}
+.assistant [hidden] {display:none!important}
+.assistant * {box-sizing:border-box}
+.assistant :is(button,select,textarea,input) {
+  border:none; background:none; box-shadow:none; color:inherit; font:inherit;
+  min-width:0; min-height:0; width:auto; height:auto; margin:0; padding:0;
+}
+.assistant :is(button,select) {border-radius:6px; cursor:pointer}
+.assistant button {display:inline-flex; align-items:center; justify-content:center; gap:6px}
+.assistant button:hover:not(:disabled), .assistant select:hover {background:var(--as-hover)}
+.assistant button:disabled {opacity:.5; cursor:default}
+.assistant :is(button,select):focus-visible {outline:2px solid var(--as-accent)}
+.assistant svg {flex:none}
+.assistant .as-main {display:flex; flex:1; flex-direction:column; min-height:0; min-width:0}
+.assistant .as-head,.assistant .as-byline,.assistant .as-title {
+  display:flex; align-items:center; gap:8px; color:var(--as-muted); font-size:12px;
+}
+.assistant .as-head {padding:8px 12px 0 16px}
+.assistant .as-head:empty,.assistant .as-notice:empty,.assistant .as-quote:empty {display:none}
+.assistant .as-head span,.assistant .as-byline span,.assistant .as-title strong {margin-right:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.assistant .as-link {padding:3px 5px}
+.assistant .as-danger,.assistant .as-notice {color:#bd5343}
+.assistant .as-icon {flex:none; height:25px; width:25px; color:var(--as-muted)}
+.assistant .as-icon svg {width:15px; height:15px}
+.assistant .as-thread {flex:1; min-height:0; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:18px; overflow-wrap:anywhere}
+.assistant .as-thread>* {flex:none}
+.assistant .as-welcome {width:100%; max-width:320px; margin:auto; padding-bottom:20px; text-align:center}
+.assistant .as-glyph {color:var(--as-accent); display:flex; justify-content:center}
+.assistant .as-glyph svg {width:28px; height:28px; stroke-width:1.45}
+.assistant .as-welcome h3 {font-size:16px; line-height:1.5; font-weight:600; margin:12px 0 20px}
+.assistant .as-suggest {
+  width:100%; border:1px solid var(--as-line); padding:10px 12px;
+  margin-bottom:8px; justify-content:flex-start; gap:10px; border-radius:8px;
+}
+.assistant .as-suggest svg {color:var(--as-muted)}
+.assistant .as-suggest svg:last-child {margin-left:auto; opacity:.6; transform:scaleX(-1)}
+.assistant .as-setup {font-weight:500; color:var(--as-accent); padding:6px 9px; margin-top:8px}
+.assistant .as-user,.assistant .as-answer {white-space:pre-wrap; user-select:text; -webkit-user-select:text}
+.assistant .as-user {background:var(--as-soft); padding:9px 12px; border-radius:12px 12px 3px 12px; max-width:94%; align-self:flex-end}
+.assistant .as-ref {font-size:12px; color:var(--as-muted); border-left:2px solid var(--as-line); margin-bottom:8px; padding-left:8px}
+.assistant .as-byline {margin:0 -4px 5px 0}
+.assistant .as-body {line-height:1.75}
+.assistant .as-body code {font-family:ui-monospace,monospace; font-size:12px; background:var(--as-hover); border-radius:4px; padding:1px 3px}
+.assistant .as-page {color:var(--as-accent); background:var(--as-soft); font-size:12px; font-weight:500; padding:0 5px; margin:0 2px}
+.assistant .as-page:hover {text-decoration:underline}
+.assistant .as-status {color:var(--as-muted); font-size:12px}
+.assistant .as-notice {padding:5px 14px 8px; font-size:12px; overflow-wrap:anywhere}
+.assistant .as-entry {
+  border:1px solid var(--as-line); border-radius:12px; margin:0 12px;
+  padding:8px; box-shadow:0 2px 5px #00000005;
+}
+.assistant .as-entry:focus-within {border-color:color-mix(in srgb,var(--as-accent) 55%,var(--as-line))}
+.assistant .as-quote {display:flex; gap:6px; align-items:center; background:var(--as-hover); padding:3px; margin-bottom:4px; border-radius:6px}
+.assistant .as-quoted {display:block; flex:1; color:var(--as-muted); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; text-align:left; font-size:12px; padding:3px 5px}
+.assistant .as-input {display:block; width:100%; resize:none; line-height:1.5; padding:2px 4px; outline:none; user-select:text; -webkit-user-select:text}
+.assistant .as-input::placeholder {color:var(--as-muted)}
+.assistant .as-controls {display:flex; align-items:center; gap:5px; margin-top:8px}
+.assistant .as-mode,.assistant .as-scope {color:var(--as-muted); font-size:12px; padding:4px; height:28px}
+.assistant .as-mode {margin-right:auto; justify-content:flex-start}
+.assistant .as-mode span {text-overflow:ellipsis; overflow:hidden; white-space:nowrap}
+.assistant .as-scope {flex:none; appearance:auto}
+.assistant .as-send,.assistant .as-save {background:var(--as-accent); color:white; font-weight:500}
+.assistant .as-send {flex:none; width:28px; height:28px; border-radius:50%}
+.assistant .as-send:disabled {opacity:1; background:var(--as-hover); color:var(--as-muted)}
+.assistant :is(.as-send,.as-save):hover:not(:disabled) {background:color-mix(in srgb,var(--as-accent) 88%,black)}
+.assistant .as-privacy {font-size:11px; color:var(--as-muted); padding:7px 12px 10px; text-align:center; line-height:1.4; overflow-wrap:anywhere}
+.assistant .as-settings {overflow:auto; padding:16px; flex:1; min-height:0}
+.assistant .as-title {font-size:14px; color:inherit; margin-bottom:16px}
+
+.assistant .as-refresh {font-size:12px; color:var(--as-muted); padding:4px 6px}
+.assistant .as-refresh svg {width:14px; height:14px}
+.assistant .as-choices {border:0; padding:0; margin:0; min-width:0; display:grid; gap:9px}
+.assistant .as-option {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 8px; align-items:center;
+  cursor:pointer; padding:11px; border:1px solid var(--as-line); border-radius:9px;
+}
+.assistant .as-option:hover {background:var(--as-hover)}
+.assistant .as-option:has(:checked) {border-color:var(--as-accent); background:var(--as-soft)}
+.assistant .as-option:has(input[disabled]) {cursor:default; background:transparent; color:var(--as-muted)}
+.assistant .as-option input {appearance:auto; width:14px; height:14px; accent-color:var(--as-accent); cursor:inherit}
+.assistant .as-option-name {font-weight:500}
+.assistant .as-state {font-size:11px; color:var(--as-muted)}
+.assistant .as-option:has(:checked:not(:disabled)) .as-state {color:var(--as-accent)}
+.assistant .as-path {grid-column:2 / -1; font-size:12px; line-height:1.5; color:var(--as-muted); overflow-wrap:anywhere; user-select:text; -webkit-user-select:text}
+.assistant .as-settings p,.assistant .as-welcome p {margin:14px 0; color:var(--as-muted); font-size:12px; line-height:1.7}
+.assistant .as-settings .as-notice {padding:0 0 10px}
+.assistant .as-save {width:100%; padding:8px 12px}
+.assistant .as-choices {margin-bottom:14px}
+.assistant .as-api {display:grid; gap:10px}
+.assistant .as-api label {display:grid; gap:5px; font-size:12px}
+.assistant .as-api input:not([type=checkbox]) {
+  background:#fff; border:1px solid var(--as-line); border-radius:7px; padding:7px 9px;
+  font-size:13px; width:100%; user-select:text; -webkit-user-select:text;
+}
+.assistant .as-api .as-remove {display:flex; align-items:center}
+.assistant .as-presets {display:flex; gap:5px}
+.assistant .as-presets button {flex:1; background:var(--as-hover); padding:4px; font-size:12px}
+.assistant .as-presets button:hover {background:var(--as-soft); color:var(--as-accent)}
+
+/* Keep overflow inside a single table, code sample or formula, never the thread. */
+.assistant .as-answer {min-width:0; max-width:100%}
+.assistant .as-markdown {white-space:normal; overflow-wrap:anywhere; line-height:1.72}
+.assistant .as-markdown :is(p,pre,ul,ol,blockquote,.as-table,.as-display) {margin:0 0 .82em}
+.assistant .as-markdown :is(h1,h2,h3,h4,h5,h6) {
+  margin:1.2em 0 .55em; line-height:1.45; font-weight:600; font-size:1.04em;
+}
+.assistant .as-markdown h1 {font-size:1.32em}
+.assistant .as-markdown h2 {font-size:1.18em}
+.assistant .as-markdown h3 {font-size:1.09em}
+.assistant .as-markdown :is(ul,ol) {padding-left:1.55em}
+.assistant .as-markdown li+li {margin-top:.32em}
+.assistant .as-markdown li::marker {color:var(--as-accent)}
+.assistant .as-markdown li :is(ul,ol) {margin:.25em 0 0}
+.assistant .as-markdown blockquote {padding:2px 0 2px 11px; border-left:3px solid #9ca685; color:#515353}
+.assistant .as-markdown hr {border:0; border-top:1px solid #1c1c1f26; margin:1.2em 0}
+.assistant .as-markdown a {color:var(--as-accent); text-underline-offset:3px}
+.assistant .as-markdown pre,.assistant .as-table {
+  max-width:100%; overflow-x:auto; border-radius:8px; background:#ffffffa8;
+  border:1px solid var(--as-line); overscroll-behavior-x:contain;
+}
+.assistant .as-markdown pre {padding:10px 12px; white-space:pre; line-height:1.55; tab-size:4}
+.assistant .as-markdown pre code {background:transparent; padding:0}
+.assistant .as-markdown table {border-spacing:0; width:100%; line-height:1.55; text-align:left; font-size:12.5px}
+.assistant .as-markdown :is(td,th) {padding:7px 9px; min-width:6.5em; vertical-align:top}
+.assistant .as-markdown :is(td,th)+:is(td,th) {border-left:1px solid var(--as-line)}
+.assistant .as-markdown th {background:var(--as-soft); font-weight:600; color:#3d442a}
+.assistant .as-markdown td {border-top:1px solid var(--as-line)}
+.assistant .as-markdown tr:nth-child(even) td {background:#2c311005}
+.assistant .as-page {white-space:nowrap}
+.assistant .as-display {display:block; padding:5px 0; max-width:100%}
+.assistant .as-display .katex-display {margin:0; width:max-content; min-width:100%}
+.assistant .as-markdown .katex {font-size:1.09em; overflow-wrap:normal}
+.assistant .as-markdown .cjk_fallback {font-family:"PingFang SC",sans-serif; font-size:.93em}
+.assistant .as-inline {display:inline-block; max-width:100%; vertical-align:baseline}
+.assistant .as-inline > .katex {display:block; min-width:min-content}
+.assistant .as-math-scroll {
+  overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  vertical-align:middle; padding-block:5px; scrollbar-width:thin;
+}
+.assistant .as-math-source {white-space:pre-wrap}
+.assistant .as-markdown > :first-child {margin-top:0}
+.assistant .as-markdown > :last-child,.assistant .as-markdown :is(li,blockquote)>:last-child {margin-bottom:0}
